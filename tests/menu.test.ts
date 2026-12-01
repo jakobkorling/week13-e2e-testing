@@ -20,8 +20,28 @@ describe('E1 · GET /api/menu', () => {
     expect(() => z.array(DishSchema).parse(res.body)).not.toThrow()
   })
 
-  it.todo('returns one dish by id')
-  it.todo('returns 404 for an id that does not exist')
+  it('returns one dish by id', async () => {
+    const res = await request(app).get('/api/menu/4')
+
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual({
+      id: 4,
+      name: 'Cloudberry Parfait',
+      price: 125,
+      category: 'DESSERT',
+      vegetarian: true
+    })
+  })
+
+  it.each(['99', 'abc', '0'])(
+    'returns 404 for invalid id %s',
+    async (id) => {
+      const res = await request(app).get(`/api/menu/${id}`)
+
+      expect(res.status).toBe(404)
+      expect(res.body).toHaveProperty('error')
+    }
+  )
 })
 
 describe('E2 · POST /api/menu', () => {
