@@ -92,3 +92,66 @@ describe('E2 · POST /api/menu', () => {
     expect(res.body.issues).toHaveProperty(field)
   })
 })
+
+describe('E3 · GET /api/menu with filters', () => {
+  it('filters by category', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ category: 'MAIN' })
+
+    expect(res.status).toBe(200)
+    expect(res.body).toHaveLength(2)
+    expect(res.body.every((dish: z.infer<typeof DishSchema>) =>
+      dish.category === 'MAIN'
+    )).toBe(true)
+  })
+
+  it('filters by vegetarian', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ vegetarian: true })
+
+    expect(res.status).toBe(200)
+    expect(res.body).toHaveLength(2)
+    expect(res.body.every((dish: z.infer<typeof DishSchema>) =>
+      dish.vegetarian === true
+    )).toBe(true)
+  })
+
+  it('combines category and vegetarian filters', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ category: 'MAIN', vegetarian: true })
+
+    expect(res.status).toBe(200)
+    expect(res.body).toHaveLength(1)
+    expect(res.body[0]).toEqual({
+      id: 3,
+      name: 'Mushroom Risotto',
+      price: 245,
+      category: 'MAIN',
+      vegetarian: true
+    })
+  })
+
+  it('returns an empty list when no dishes match', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ category: 'STARTER', vegetarian: true })
+
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual([])
+  })
+
+  it.each([
+    { category: 'SNACK' },
+    { vegetarian: 'yes' }
+  ])('rejects invalid filter %j', async (filter) => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query(filter)
+
+    expect(res.status).toBe(400)
+    expect(res.body).toHaveProperty('issues')
+  })
+})
