@@ -45,9 +45,50 @@ describe('E1 · GET /api/menu', () => {
 })
 
 describe('E2 · POST /api/menu', () => {
-  it.todo('creates a dish and returns 201')
-})
+  const newDish = {
+    name: 'Pasta Carbonara',
+    price: 210,
+    category: 'MAIN'
+  }
 
-describe('E3 · GET /api/menu with filters', () => {
-  it.todo('filters by category')
+  it('creates a dish and returns 201', async () => {
+    const res = await request(app)
+      .post('/api/menu')
+      .send(newDish)
+
+    expect(res.status).toBe(201)
+    expect(res.body).toEqual({
+      ...newDish,
+      id: 5,
+      vegetarian: false
+    })
+  })
+
+  it('returns five dishes after adding a new dish', async () => {
+    const created = await request(app)
+      .post('/api/menu')
+      .send(newDish)
+
+    const res = await request(app).get('/api/menu')
+
+    expect(created.status).toBe(201)
+    expect(res.status).toBe(200)
+    expect(res.body).toHaveLength(5)
+    expect(res.body).toContainEqual(created.body)
+  })
+
+  it.each([
+    ['negative price', { price: -10 }, 'price'],
+    ['price as text', { price: '210' }, 'price'],
+    ['decimal price', { price: 210.5 }, 'price'],
+    ['invalid category', { category: 'SNACK' }, 'category'],
+    ['empty name', { name: '   ' }, 'name']
+  ])('rejects %s with 400', async (_, changes, field) => {
+    const res = await request(app)
+      .post('/api/menu')
+      .send({ ...newDish, ...changes })
+
+    expect(res.status).toBe(400)
+    expect(res.body.issues).toHaveProperty(field)
+  })
 })
