@@ -1,5 +1,39 @@
 # Assignment: End-to-End Tests for Three Sundsgården APIs
 
+## Project status
+
+This project is part of Week 13 of the Back End Developer course at Sundsgården.
+
+The purpose of this assignment is to write end-to-end tests for REST APIs using Vitest and Supertest.
+
+### Completed tasks
+
+| Level | API | Status | Passed tests |
+| --- | --- | --- | --- |
+| Easy | Menu API | Completed | 18 |
+| Medium | Table Bookings API | Completed | 27 |
+| Hard | Staff Shifts API | Not attempted | 0 |
+
+### Test results
+
+- 45 passed
+- 0 failed
+- 3 todo (optional Hard tasks)
+
+### What I have practised
+
+- End-to-end testing with Vitest and Supertest
+- Arrange, Act, Assert (AAA)
+- Testing HTTP status codes and response bodies
+- Schema validation with Zod
+- Boundary value testing
+- Testing happy and unhappy paths
+- Testing business rules and booking conflicts
+- Testing partial updates with PATCH
+- Testing multiple requests in a single user journey
+
+No changes were made to the API source code. The optional Hard tasks were not attempted.
+
 ## Getting started
 
 In the video we tested the employees API together. Now it's your turn. You get three new Sundsgården APIs, and your job is to write end-to-end tests that prove they follow the rules in this document. The rules in this document are the **spec** (specification): when the code and the spec disagree, the spec wins.
@@ -16,7 +50,8 @@ There are 9 tasks: 3 easy, 3 medium and 3 hard. Do them in order: each level bui
 
 1. Unzip the starter project and open it in VS Code.
 2. Run `npm install`.
-3. Run `npm test`. You should see 1 test passing and 10 marked as _todo_.
+3. Run `npm run test:run`. The completed tests should
+   result in 45 passed, 0 failed and 3 todo.
 4. Optional: run `npm run dev` and explore the APIs in Insomnia on `http://localhost:4000`.
 
 The test files already have a `describe` block for every task and a few `it.todo(...)` lines to get you going. Replace each `it.todo` with a real test, and add more tests of your own.
@@ -282,8 +317,8 @@ it.each([['abc'], ['0'], ['99']])('returns 404 for id %s', async (id) => { /* ..
 
 ## Handing in
 
-- [ ] All your tests are in the three files in `tests/`
-- [ ] `npm test` runs with no failures (after your H3 fixes)
+- [X] All your tests are in the three files in `tests/`
+- [X] `npm test` runs with no failures (after your H3 fixes)
 - [ ] Your README explains the bugs you found in H3
 - [ ] Push the project to GitHub and share the link
 
